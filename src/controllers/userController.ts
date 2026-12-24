@@ -26,10 +26,6 @@ export function getUser(req: Request, res: Response) {
 export function createUser(req: Request, res: Response) {
   const { name, email } = req.body ?? {};
 
-  if (!name || !email) {
-    return res.status(400).json({ error: "NAME and EMAIL are required" });
-  }
-
   try {
     const created = registerUser({ name, email });
     return res.status(201).json(created);
